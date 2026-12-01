@@ -56,6 +56,9 @@ class LeafNode(HTMLNode):
         super().__init__(tag, value, None, props)
 
     def to_html(self):
+        # <br> is a void element. A closing tag would be parsed as a second break.
+        if self.tag == "br":
+            return "<br>"
         if self.value is None:
             raise ValueError("all leaf nodes must have a value")
         if self.tag is None:

@@ -146,6 +146,25 @@ the **same** even with inline stuff
             html,
             "<div><blockquote>This is quote with another paragraph with italic text and code here This is the same quote but with paragraph on a new line</blockquote></div>",
         )
+
+    def test_hard_line_breaks(self):
+        md = """
+soft one
+soft two\\
+then broken
+
+> one\\
+> two
+> three\\
+> four
+"""
+
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><p>soft one soft two<br>then broken</p><blockquote>one<br>two three<br>four</blockquote></div>",
+        )
     
     def test_unorderedblock(self):
         md = """

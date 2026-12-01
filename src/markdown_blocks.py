@@ -1,5 +1,5 @@
 from enum import Enum
-from htmlnode import HTMLNode, ParentNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 from inline_markdown import text_to_textnodes
 from textnode import text_node_to_html_node, TextNode, TextType
 
@@ -93,6 +93,29 @@ def text_to_children(text: str):
     html_nodes = [text_node_to_html_node(node) for node in nodes]
     return html_nodes
 
+def lines_to_children(lines):
+    """Join wrapped lines with a space. A trailing \\ is a hard break."""
+    children = []
+    pending = []
+
+    def flush_pending():
+        text = " ".join(part for part in pending if part != "")
+        pending.clear()
+        if text != "":
+            children.extend(text_to_children(text))
+
+    for line in lines:
+        stripped = line.strip()
+        if stripped.endswith("\\"):
+            pending.append(stripped[:-1].strip())
+            flush_pending()
+            children.append(LeafNode("br", ""))
+        elif stripped != "":
+            pending.append(stripped)
+
+    flush_pending()
+    return children
+
 def heading_to_html_node(block): 
     level = len(block) - len(block.lstrip("#")) 
     text_part = block[level:]
@@ -101,10 +124,7 @@ def heading_to_html_node(block):
     return ParentNode(f"h{level}", children_nodes)
 
 def paragraph_to_html_node(block): 
-    lines = block.split("\n")
-    paragraph = " ".join(lines)
-    children = text_to_children(paragraph)
-    return ParentNode("p", children)
+    return ParentNode("p", lines_to_children(block.split("\n")))
 
 def code_to_html_node(block): 
     parts = block.split("```")
@@ -130,12 +150,8 @@ def quote_to_html_node(block):
         
         if line:
             stripped_lines.append(line)
-    
-    quote_text = " ".join(stripped_lines).strip()
-    children_nodes = text_to_children(quote_text)
-    
-    quote_node = ParentNode(f"blockquote", children_nodes)
-    return quote_node
+
+    return ParentNode("blockquote", lines_to_children(stripped_lines))
 
 def unordered_list_to_html_node(block): 
     li_nodes = []
