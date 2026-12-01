@@ -26,7 +26,7 @@ description: A short poem about coming home late.
 
 Every other markdown file keeps its relative path. `content/contact/index.md` is still a section page at `/contact/`.
 
-`template.html` is the shell: `{{ Title }}` and `{{ Content }}` are replaced, then root-relative `href` and `src` values are prefixed with the base path. `content/index.md` contains `{{ BlogPosts }}`. That token is replaced with a markdown list of posts, newest date first, before the markdown is rendered. Posts that share a date are ordered by filename.
+`template.html` is the shell: `{{ Title }}` and `{{ Content }}` are replaced, then root-relative `href` and `src` values are prefixed with the base path. `content/blog/index.md` is the blog index, at `/blog/`. It contains `{{ BlogPosts }}`. That token is replaced, after the markdown is rendered, with a two-column grid of posts, newest first. Posts that share a date are ordered by filename. The first image in a post is its main image. On the index it sits above the date. The title stays at body size; the date and the description are 2px smaller, the description italic, the date faded. A narrow window uses one column. `content/blog/index.md` itself is not a post.
 
 ## Layout
 

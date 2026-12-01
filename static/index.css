@@ -19,10 +19,68 @@ body {
   line-height: 1.55;
 }
 
-article {
+header,
+article,
+footer {
   max-width: 720px;
   margin: 0 auto;
-  padding: 108px 48px 96px;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+header > a {
+  font-size: clamp(26px, 2.8vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+header a,
+footer a {
+  text-decoration: none;
+}
+
+header > a:hover {
+  color: var(--muted);
+}
+
+header nav a:hover,
+footer a:hover {
+  color: var(--ink);
+}
+
+header nav a,
+footer {
+  color: var(--muted);
+}
+
+header nav a + a {
+  margin-left: 16px;
+}
+
+article {
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+footer {
+  padding-top: 16px;
+  padding-bottom: 36px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+footer a + a {
+  margin-left: 16px;
 }
 
 h1,
@@ -67,11 +125,12 @@ p {
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
+  transition: color 0.15s ease;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--muted);
 }
 
 ul,
@@ -106,6 +165,37 @@ img {
   background: var(--photo);
 }
 
+.posts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 36px;
+}
+
+.post img {
+  margin: 0 0 12px;
+}
+
+.post p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.post .description {
+  font-size: 16px;
+  font-style: italic;
+}
+
+.post .date {
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.post p + p {
+  margin-top: 0.2em;
+}
+
 code {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.86em;
@@ -128,7 +218,19 @@ pre code {
 }
 
 @media (max-width: 760px) {
+  header,
+  article,
+  footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
   article {
-    padding: 75px 20px 56px;
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+
+  .posts {
+    grid-template-columns: 1fr;
   }
 }

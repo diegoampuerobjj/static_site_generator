@@ -2,6 +2,7 @@ import os
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from markdown.main_image import first_image
 from markdown.markdown_blocks import markdown_to_html_node
 
 
@@ -11,6 +12,8 @@ class Post:
     title: str
     date: date
     description: str
+    image_alt: str = ""
+    image_src: str = ""
 
 
 def extract_title(markdown):
@@ -87,30 +90,79 @@ def collect_posts(blog_dir):
         title = metadata.get("title") or extract_title(body)
         if "date" not in metadata:
             raise ValueError(f"{path} is missing a date")
+        image = first_image(body)
+        image_alt, image_src = image if image else ("", "")
         posts.append(
             Post(
                 slug=path.stem,
                 title=title,
                 date=parse_post_date(metadata["date"], path),
                 description=metadata.get("description", ""),
+                image_alt=image_alt,
+                image_src=image_src,
             )
         )
     return posts
 
 
+MONTHS = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+
+
+def format_post_date(post_date):
+    return f"{post_date.day} {MONTHS[post_date.month - 1]} {post_date.year}"
+
+
+def escape_html(text):
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def render_post_card(post):
+    """One index entry: image, then date, title, and description.
+
+    The title keeps the body size. The date and description are marked so
+    the stylesheet can draw them smaller.
+    """
+    parts = ['<div class="post">']
+    if post.image_src:
+        parts.append(
+            f'<img src="{escape_html(post.image_src)}" alt="{escape_html(post.image_alt)}">'
+        )
+    parts.append(f'<p class="date">{format_post_date(post.date)}</p>')
+    parts.append(
+        f'<p><a href="/blog/{escape_html(post.slug)}">{escape_html(post.title)}</a></p>'
+    )
+    if post.description:
+        parts.append(f'<p class="description">{escape_html(post.description)}</p>')
+    parts.append("</div>")
+    return "".join(parts)
+
+
 def render_post_list(posts):
+    """Cards in date order, newest first. Same day follows filename order."""
     ordered = sorted(posts, key=lambda post: post.slug)
     ordered = sorted(ordered, key=lambda post: post.date, reverse=True)
     if not ordered:
-        return "No posts yet."
-
-    lines = []
-    for post in ordered:
-        item = f"- [{post.title}](/blog/{post.slug}) ({post.date.isoformat()})"
-        if post.description:
-            item += f" — {post.description}"
-        lines.append(item)
-    return "\n".join(lines)
+        return "<p>No posts yet.</p>"
+    cards = "".join(render_post_card(post) for post in ordered)
+    return f'<div class="posts">{cards}</div>'
 
 
 def destination_for(content_root, docs_root, md_path):
@@ -137,10 +189,11 @@ def generate_page(from_path, template_path, dest_path, basepath, posts=None):
         html_content = f.read()
 
     metadata, body = split_frontmatter(md_content)
-    if posts is not None and "{{ BlogPosts }}" in body:
-        body = body.replace("{{ BlogPosts }}", render_post_list(posts))
-
     html_string = markdown_to_html_node(body).to_html()
+    if posts is not None and "{{ BlogPosts }}" in html_string:
+        listing = render_post_list(posts)
+        html_string = html_string.replace("<p>{{ BlogPosts }}</p>", listing)
+        html_string = html_string.replace("{{ BlogPosts }}", listing)
     title_page = metadata.get("title") or extract_title(body)
 
     new_content = html_content.replace("{{ Title }}", title_page)
