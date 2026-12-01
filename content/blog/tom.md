@@ -1,3 +1,9 @@
+---
+title: Why Tom Bombadil Was a Mistake
+date: 2026-01-29
+description: Why Tom Bombadil's chapter sits outside the story's momentum.
+---
+
 # Why Tom Bombadil Was a Mistake
 
 [< Back Home](/)

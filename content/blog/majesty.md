@@ -1,3 +1,9 @@
+---
+title: The Unparalleled Majesty of "The Lord of the Rings"
+date: 2026-01-29
+description: On the scale and coherence of Tolkien's legendarium.
+---
+
 # The Unparalleled Majesty of "The Lord of the Rings"
 
 [< Back Home](/)

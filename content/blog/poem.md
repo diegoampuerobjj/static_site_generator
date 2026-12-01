@@ -1,3 +1,9 @@
+---
+title: Five Stories Up
+date: 2026-12-01
+description: A short poem about coming home late.
+---
+
 # Five Stories Up
 
 [< Back Home](/)

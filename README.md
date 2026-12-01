@@ -8,16 +8,30 @@ A small Python static site generator for [Kawsay](https://github.com/diegoampuer
 
 1. Clears `docs/`.
 2. Copies `static/` into `docs/`.
-3. Walks `content/` and turns every `.md` file into an `.html` file at the same relative path.
+3. Walks `content/` and turns every `.md` file into HTML.
 
-`content/blog/poem/index.md` becomes `docs/blog/poem/index.html`, which a static host serves at `/blog/poem/`. The folder exists so the page can be named `index.html`. The page title is the first `# ` heading in the file. `template.html` is the shell: `{{ Title }}` and `{{ Content }}` are replaced, then root-relative `href` and `src` values are prefixed with the base path.
+A post is one file directly in `content/blog/`:
 
-The homepage list of posts is written by hand in `content/index.md`. Nothing in the generator collects posts, dates, or tags.
+```markdown
+---
+title: Five Stories Up
+date: 2026-12-01
+description: A short poem about coming home late.
+---
+
+# Five Stories Up
+```
+
+`content/blog/poem.md` is written to `docs/blog/poem/index.html`, so the public URL stays `/blog/poem/`. `date` is required and must be `YYYY-MM-DD`. `title` and `description` are optional; when `title` is absent, the page title is the first `# ` heading. The header is not part of the article. The parser only reads `key: value` lines, so it does not accept lists or nested values.
+
+Every other markdown file keeps its relative path. `content/contact/index.md` is still a section page at `/contact/`.
+
+`template.html` is the shell: `{{ Title }}` and `{{ Content }}` are replaced, then root-relative `href` and `src` values are prefixed with the base path. `content/index.md` contains `{{ BlogPosts }}`. That token is replaced with a markdown list of posts, newest date first, before the markdown is rendered. Posts that share a date are ordered by filename.
 
 ## Layout
 
 ```
-content/          markdown source; the directory tree is the URL tree
+content/          markdown source; blog posts are flat files in content/blog/
 static/           CSS and images, copied into docs/ on each build
 src/              generator and unittest suite
 template.html     HTML shell for every page
