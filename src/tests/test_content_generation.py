@@ -94,18 +94,32 @@ class TestBlogPosts(unittest.TestCase):
     def test_render_post_list_orders_by_date_then_slug(self):
         posts = [
             Post("tom", "Tom", date(2026, 1, 29), "Outside the plot."),
-            Post("poem", "Poem", date(2026, 12, 1), "A poem."),
+            Post("poem", "Poem", date(2026, 12, 1), "A poem.", "Venice at night", "/images/veniceatnight.jpg"),
             Post("majesty", "Majesty", date(2026, 1, 29), "The legendarium."),
         ]
         rendered = render_post_list(posts)
-        lines = rendered.split("\n")
         self.assertEqual(
-            lines,
-            [
-                "- [Poem](/blog/poem) (2026-12-01) — A poem.",
-                "- [Majesty](/blog/majesty) (2026-01-29) — The legendarium.",
-                "- [Tom](/blog/tom) (2026-01-29) — Outside the plot.",
-            ],
+            rendered,
+            (
+                '<div class="posts">'
+                '<div class="post">'
+                '<img src="/images/veniceatnight.jpg" alt="Venice at night">'
+                '<p class="date">1 December 2026</p>'
+                '<p><a href="/blog/poem">Poem</a></p>'
+                '<p class="description">A poem.</p>'
+                "</div>"
+                '<div class="post">'
+                '<p class="date">29 January 2026</p>'
+                '<p><a href="/blog/majesty">Majesty</a></p>'
+                '<p class="description">The legendarium.</p>'
+                "</div>"
+                '<div class="post">'
+                '<p class="date">29 January 2026</p>'
+                '<p><a href="/blog/tom">Tom</a></p>'
+                '<p class="description">Outside the plot.</p>'
+                "</div>"
+                "</div>"
+            ),
         )
 
     def test_collect_posts_requires_an_iso_date(self):
@@ -151,7 +165,11 @@ class TestBlogPosts(unittest.TestCase):
                 encoding="utf-8",
             )
             (content / "index.md").write_text(
-                "# Home\n\n{{ BlogPosts }}\n",
+                "# Home\n\n[Blog](/blog)\n",
+                encoding="utf-8",
+            )
+            (blog / "index.md").write_text(
+                "# Blog\n\n{{ BlogPosts }}\n",
                 encoding="utf-8",
             )
             (content / "contact" / "index.md").write_text(
@@ -169,12 +187,15 @@ class TestBlogPosts(unittest.TestCase):
             contact = (docs / "contact" / "index.html").read_text(encoding="utf-8")
             self.assertIn("<h1>Contact</h1>", contact)
 
-            home = (docs / "index.html").read_text(encoding="utf-8")
-            newer_at = home.index("/blog/newer")
-            older_at = home.index("/blog/older")
+            index = (docs / "blog" / "index.html").read_text(encoding="utf-8")
+            self.assertFalse((docs / "blog" / "index" / "index.html").exists())
+            newer_at = index.index("/blog/newer")
+            older_at = index.index("/blog/older")
             self.assertLess(newer_at, older_at)
-            self.assertIn("The first one.", home)
-            self.assertNotIn("{{ BlogPosts }}", home)
+            self.assertLess(index.index("1 June 2026"), index.index("1 January 2026"))
+            self.assertIn("The first one.", index)
+            self.assertNotIn("{{ BlogPosts }}", index)
+            self.assertNotIn("date:", index)
 
 
 if __name__ == "__main__":
