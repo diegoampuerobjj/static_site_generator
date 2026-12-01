@@ -2,7 +2,7 @@ import os
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from markdown_blocks import markdown_to_html_node
+from markdown.markdown_blocks import markdown_to_html_node
 
 
 @dataclass(frozen=True)

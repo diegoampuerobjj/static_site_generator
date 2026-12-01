@@ -33,7 +33,7 @@ Every other markdown file keeps its relative path. `content/contact/index.md` is
 ```
 content/          markdown source; blog posts are flat files in content/blog/
 static/           CSS and images, copied into docs/ on each build
-src/              generator and unittest suite
+src/              html/, markdown/, and build/, plus main.py and tests/
 template.html     HTML shell for every page
 docs/             generated site
 ```

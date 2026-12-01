@@ -1,6 +1,6 @@
 import unittest
 
-from inline_markdown import (
+from markdown.inline_markdown import (
     split_nodes_delimiter, 
     extract_markdown_images, 
     extract_markdown_links, 
@@ -9,7 +9,7 @@ from inline_markdown import (
     text_to_textnodes
 )
 
-from textnode import TextNode, TextType
+from html.textnode import TextNode, TextType
 
 
 class TestSplitDelimiter(unittest.TestCase):

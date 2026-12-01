@@ -1,4 +1,4 @@
-from htmlnode import LeafNode
+from html.htmlnode import LeafNode
 
 from enum import Enum
 

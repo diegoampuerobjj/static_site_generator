@@ -1,5 +1,5 @@
-from copy_static import delete_destination_contents, copy_source_content_to_destination
-from content_generation import generate_page_recursively
+from build.copy_static import delete_destination_contents, copy_source_content_to_destination
+from build.content_generation import generate_page_recursively
 import sys
 
 dir_path_static = "./static"

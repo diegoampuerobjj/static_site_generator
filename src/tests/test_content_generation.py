@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from content_generation import (
+from build.content_generation import (
     Post,
     collect_posts,
     destination_for,

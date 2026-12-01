@@ -1,5 +1,5 @@
 import unittest
-from markdown_blocks import markdown_to_blocks, BlockType, block_to_block_type, markdown_to_html_node
+from markdown.markdown_blocks import markdown_to_blocks, BlockType, block_to_block_type, markdown_to_html_node
 
 class TestMarkdownBlocks(unittest.TestCase):
     def test_markdown_to_blocks(self):

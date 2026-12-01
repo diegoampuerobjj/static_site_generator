@@ -1,5 +1,5 @@
 import re
-from textnode import TextNode, TextType
+from html.textnode import TextNode, TextType
 
 def split_nodes_delimiter(old_nodes, delimiter, text_type):
     result = []

@@ -1,7 +1,7 @@
 from enum import Enum
-from htmlnode import HTMLNode, LeafNode, ParentNode
-from inline_markdown import text_to_textnodes
-from textnode import text_node_to_html_node, TextNode, TextType
+from html.htmlnode import HTMLNode, LeafNode, ParentNode
+from html.textnode import text_node_to_html_node, TextNode, TextType
+from markdown.inline_markdown import text_to_textnodes
 
 class BlockType(Enum):
     PARAGRAPH = "paragraph"
