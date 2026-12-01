@@ -10,9 +10,7 @@ I am way more introspective than I would like, **but I guess that's okay**.
 
 ## Blog posts
 
-- [Five Stories Up](/blog/poem)
-- [Why Tom Bombadil Was a Mistake](/blog/tom)
-- [The Unparalleled Majesty of "The Lord of the Rings"](/blog/majesty)
+{{ BlogPosts }}
 
 ## Who the hell am I?
 

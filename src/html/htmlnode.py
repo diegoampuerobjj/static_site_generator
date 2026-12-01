@@ -33,6 +33,39 @@ class HTMLNode:
     
     def __repr__(self):
         return f"HTMLNode({self.tag}, {self.value}, children: {self.children}, {self.props})" 
+
+class ParentNode(HTMLNode):
+    def __init__(
+        self,
+        tag: str,
+        children: list,
+        props: Optional[dict] = None,
+    ):
+
+        """
+        Initialize an ParentNode.
+        This is the opposite to LeafNode.
+        
+        Args:
+            tag: is not optional.
+            children: is not optional 
+            props: Optional dictionary of HTML attributes
+        """
+
+        super().__init__(tag, None, children, props)
+    
+
+    def to_html(self):
+        if self.tag is None:
+            raise ValueError("invalid HTML: no tag")
+        if self.children is None:
+            raise ValueError("invalid HTML: no children")
+        
+        c_to_html = ""
+        for c in self.children:
+            c_to_html += f"{c.to_html()}"
+            
+        return f"<{self.tag}{self.props_to_html()}>{c_to_html}</{self.tag}>"
         
 class LeafNode(HTMLNode):
 
@@ -68,36 +101,3 @@ class LeafNode(HTMLNode):
     def __repr__(self):
         return f"LeafNode({self.tag}, {self.value}, {self.props})" 
     
-
-class ParentNode(HTMLNode):
-    def __init__(
-        self,
-        tag: str,
-        children: list,
-        props: Optional[dict] = None,
-    ):
-
-        """
-        Initialize an ParentNode.
-        This is the opposite to LeafNode.
-        
-        Args:
-            tag: is not optional.
-            children: is not optional 
-            props: Optional dictionary of HTML attributes
-        """
-
-        super().__init__(tag, None, children, props)
-    
-
-    def to_html(self):
-        if self.tag is None:
-            raise ValueError("invalid HTML: no tag")
-        if self.children is None:
-            raise ValueError("invalid HTML: no children")
-        
-        c_to_html = ""
-        for c in self.children:
-            c_to_html += f"{c.to_html()}"
-            
-        return f"<{self.tag}{self.props_to_html()}>{c_to_html}</{self.tag}>"
